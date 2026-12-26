@@ -1,1 +1,90 @@
+name: Build SportyTV IPA
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract source zip
+        run: |
+          set -e
+          if [ -f SportyTV_iOS_Xcode.zip ]; then
+            unzip -o SportyTV_iOS_Xcode.zip
+          fi
+          rm -f SportyTV_ios/README_AR.txt README_AR.txt
+          ls -la
+
+      - name: Select latest Xcode 26
+        run: |
+          set -e
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$XC" ]; then
+            sudo xcode-select -s "$XC"
+          fi
+          xcodebuild -version
+
+      - name: Build (unsigned, fast)
+        run: |
+          set -o pipefail
+          PROJ="SportyTV_ios/SportyTV.xcodeproj"
+          if [ ! -d "$PROJ" ]; then
+            PROJ=$(find . -maxdepth 3 -name "SportyTV.xcodeproj" | head -n 1)
+          fi
+          echo "Building project: $PROJ"
+          xcodebuild \
+            -project "$PROJ" \
+            -scheme SportyTV \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            build | tee build.log
+
+      - name: Package IPA
+        run: |
+          set -e
+          APP_PATH="build/Build/Products/Release-iphoneos/SportyTV.app"
+          ls -la "$APP_PATH"
+          rm -rf Payload SportyTV-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry SportyTV-unsigned.ipa Payload
+          ls -lh SportyTV-unsigned.ipa
+          shasum -a 256 SportyTV-unsigned.ipa
+
+      - name: Publish direct IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="latest"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" SportyTV-unsigned.ipa \
+            --title "Sporty TV IPA (Direct Download)" \
+            --notes "تحميل مباشر لملف SportyTV-unsigned.ipa بدون ضغط zip." \
+            --latest
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
