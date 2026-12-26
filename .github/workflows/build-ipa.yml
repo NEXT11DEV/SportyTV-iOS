@@ -20,9 +20,12 @@ jobs:
       - name: Extract source zip
         run: |
           set -e
-          if [ -f SportyTV_iOS_Xcode.zip ]; then
-            unzip -o SportyTV_iOS_Xcode.zip
-          fi
+          for z in *.zip; do
+            if [ -f "$z" ]; then
+              echo "Extracting $z"
+              unzip -o "$z"
+            fi
+          done
           rm -f SportyTV_ios/README_AR.txt README_AR.txt
           ls -la
 
