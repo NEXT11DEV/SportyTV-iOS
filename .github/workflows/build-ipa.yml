@@ -27,6 +27,7 @@ jobs:
             fi
           done
           rm -f SportyTV_ios/README_AR.txt README_AR.txt
+          sed -i '' 's/struct StreamInfo: Codable {/struct StreamInfo: Codable, Hashable {/' SportyTV_ios/SportyTV/Models.swift
           ls -la
 
       - name: Select latest Xcode 26
