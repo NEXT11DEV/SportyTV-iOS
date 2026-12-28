@@ -19,6 +19,15 @@ struct WebPlayerScreen: View {
     @State private var adBlockedCount = 0
     @AppStorage("xtv_auto_open_captured_stream") private var autoOpenCapturedStream = true
 
+    private static func isPlayableMediaURL(_ raw: String) -> Bool {
+        guard let url = URL(string: raw),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http",
+              let host = url.host, !host.isEmpty else { return false }
+        let path = url.path.lowercased()
+        return [".m3u8", ".mp4", ".m4v", ".mov"].contains { path.hasSuffix($0) }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             // Dedicated top bar ABOVE the WebView — ZERO overlap with website server bars!
@@ -225,15 +234,6 @@ struct WebView: UIViewRepresentable {
       document.addEventListener('DOMContentLoaded', scan);
     })();
     """
-
-    private static func isPlayableMediaURL(_ raw: String) -> Bool {
-        guard let url = URL(string: raw),
-              let scheme = url.scheme?.lowercased(),
-              scheme == "http" || scheme == "https",
-              let host = url.host, !host.isEmpty else { return false }
-        let path = url.path.lowercased()
-        return [".m3u8", ".mp4", ".m4v", ".mov"].contains { path.hasSuffix($0) }
-    }
 
     private func makeRequest(_ url: URL) -> URLRequest {
         var req = URLRequest(url: url)
