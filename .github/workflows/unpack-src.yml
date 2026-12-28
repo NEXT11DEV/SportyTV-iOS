@@ -1,0 +1,28 @@
+name: Unpack Source Zip
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack-src.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract SportyTV_iOS_Xcode.zip into SportyTV_ios
+        run: |
+          set -e
+          rm -rf SportyTV_ios
+          unzip -o SportyTV_iOS_Xcode.zip -d .
+          rm -f SportyTV_ios/README* SportyTV_ios/OWNER_* SportyTV_ios/STATUS.md SportyTV_ios/PROJECT_SUMMARY_AR.txt
+          find SportyTV_ios -name ".DS_Store" -delete
+          ls -la SportyTV_ios
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add SportyTV_ios
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Unpack SportyTV_ios source files for direct viewing/editing" && git push)
