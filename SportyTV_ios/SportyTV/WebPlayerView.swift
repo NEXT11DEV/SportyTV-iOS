@@ -17,6 +17,7 @@ struct WebPlayerScreen: View {
     @State private var isLoading = true
     @State private var detectedStream: String? = nil
     @State private var adBlockedCount = 0
+    @AppStorage("xtv_auto_open_captured_stream") private var autoOpenCapturedStream = true
 
     var body: some View {
         VStack(spacing: 0) {
@@ -143,9 +144,12 @@ struct WebPlayerScreen: View {
                         isLoading = loading
                     },
                     onStreamFound: { stream in
-                        guard detectedStream == nil else { return }
+                        guard detectedStream == nil, Self.isPlayableMediaURL(stream) else { return }
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
                             detectedStream = stream
+                        }
+                        if autoOpenCapturedStream {
+                            onStreamDetected?(stream)
                         }
                     },
                     onAdBlocked: {
@@ -186,17 +190,21 @@ struct WebView: UIViewRepresentable {
     (function(){
       if (window.__xtvSnifferInstalled) return;
       window.__xtvSnifferInstalled = true;
-      var reported = {};
-      function check(u){
-        if (!u || typeof u !== 'string') return;
-        if (u.indexOf('http') !== 0) return;
-        var low = u.toLowerCase();
-        var isStream = (low.indexOf('.m3u8') !== -1 || low.indexOf('.mp4') !== -1);
-        var isAd = (low.indexOf('doubleclick') !== -1 || low.indexOf('googlesyndication') !== -1 || low.indexOf('popads') !== -1 || low.indexOf('adserver') !== -1);
-        if (isStream && !isAd && !reported[u]) {
-          reported[u] = true;
-          try { window.webkit.messageHandlers.xtvStream.postMessage(u); } catch(e){}
-        }
+      var reported = Object.create(null);
+      function check(raw){
+        if (!raw || typeof raw !== 'string') return;
+        try {
+          var u = new URL(raw, document.baseURI);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
+          var path = u.pathname.toLowerCase();
+          var isStream = /\\.(m3u8|mp4|m4v|mov)$/.test(path);
+          var host = u.hostname.toLowerCase();
+          var isAd = /(^|\\.)(doubleclick\\.net|googlesyndication\\.com|popads\\.net|popcash\\.net|propellerads\\.com|exoclick\\.com)$/.test(host);
+          if (isStream && !isAd && !reported[u.href]) {
+            reported[u.href] = true;
+            try { window.webkit.messageHandlers.xtvStream.postMessage(u.href); } catch(e){}
+          }
+        } catch(e){}
       }
       function scan(){
         try {
@@ -206,17 +214,26 @@ struct WebView: UIViewRepresentable {
           }
           if (window.performance && performance.getEntriesByType) {
             var res = performance.getEntriesByType('resource');
-            for (var j = 0; j < res.length; j++) {
-              check(res[j].name);
-            }
+            for (var j = 0; j < res.length; j++) check(res[j].name);
           }
         } catch(e){}
       }
-      setInterval(scan, 1200);
+      scan();
+      setInterval(scan, 1000);
       document.addEventListener('play', scan, true);
+      document.addEventListener('loadedmetadata', scan, true);
       document.addEventListener('DOMContentLoaded', scan);
     })();
     """
+
+    private static func isPlayableMediaURL(_ raw: String) -> Bool {
+        guard let url = URL(string: raw),
+              let scheme = url.scheme?.lowercased(),
+              scheme == "http" || scheme == "https",
+              let host = url.host, !host.isEmpty else { return false }
+        let path = url.path.lowercased()
+        return [".m3u8", ".mp4", ".m4v", ".mov"].contains { path.hasSuffix($0) }
+    }
 
     private func makeRequest(_ url: URL) -> URLRequest {
         var req = URLRequest(url: url)
@@ -356,8 +373,8 @@ struct WebView: UIViewRepresentable {
                 decisionHandler(.cancel)
                 return
             }
-            let low = url.absoluteString.lowercased()
-            if low.contains(".m3u8") || low.contains(".mp4") {
+            let path = url.path.lowercased()
+            if [".m3u8", ".mp4", ".m4v", ".mov"].contains(where: { path.hasSuffix($0) }) {
                 DispatchQueue.main.async {
                     self.onStreamFound?(url.absoluteString)
                 }
