@@ -304,11 +304,12 @@ struct XTVImage: View {
 
     @State private var resolved: String? = nil
     @State private var triedFallback = false
+    @State private var primaryFailed = false
 
     private var usable: String? {
+        if primaryFailed { return resolved }
         if let s = XTVImage.sanitize(urlString) { return s }
-        if let s = resolved { return s }
-        return nil
+        return resolved
     }
 
     var body: some View {
@@ -319,6 +320,10 @@ struct XTVImage: View {
                         img.resizable().scaledToFill()
                     } else if phase.error != nil {
                         placeholder
+                            .task {
+                                primaryFailed = true
+                                await resolvePosterIfNeeded(force: true)
+                            }
                     } else {
                         Color.white.opacity(0.05).overlay(ProgressView().tint(Palette.faint))
                     }
@@ -349,8 +354,8 @@ struct XTVImage: View {
         }
     }
 
-    private func resolvePosterIfNeeded() async {
-        guard usable == nil, !triedFallback, !title.isEmpty else { return }
+    private func resolvePosterIfNeeded(force: Bool = false) async {
+        guard (force || usable == nil), !triedFallback, !title.isEmpty else { return }
         triedFallback = true
         if let p = await XTVPosterResolver.shared.poster(for: title) {
             resolved = p
@@ -358,8 +363,11 @@ struct XTVImage: View {
     }
 
     static func sanitize(_ raw: String?) -> String? {
-        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return nil }
-        if !s.hasPrefix("http") { return nil }
+        guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let url = URL(string: s),
+              let scheme = url.scheme?.lowercased(),
+              (scheme == "https" || scheme == "http"),
+              url.host != nil else { return nil }
         if s.contains("tiktokcdnedge") { return nil }
         if s.contains("qq.tiktokcdn") { return nil }
         return s
