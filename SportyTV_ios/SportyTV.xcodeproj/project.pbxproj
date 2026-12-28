@@ -1,0 +1,412 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000AA0001 /* SportyTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0001 /* SportyTVApp.swift */; };
+		000000000000000000AA0002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0002 /* Models.swift */; };
+		000000000000000000AA0003 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0003 /* API.swift */; };
+		000000000000000000AA0004 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0004 /* Store.swift */; };
+		000000000000000000AA0005 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0005 /* ContentView.swift */; };
+		000000000000000000AA0006 /* GateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0006 /* GateViews.swift */; };
+		000000000000000000AA0007 /* ChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0007 /* ChannelsView.swift */; };
+		000000000000000000AA0008 /* ChannelPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0008 /* ChannelPlayerView.swift */; };
+		000000000000000000AA0009 /* MatchesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0009 /* MatchesView.swift */; };
+		000000000000000000AA000A /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB000A /* InfoView.swift */; };
+		000000000000000000AA000B /* TitlesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB000B /* TitlesView.swift */; };
+		000000000000000000AA000C /* CinemaBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB000C /* CinemaBox.swift */; };
+		000000000000000000AA000E /* NetworkCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB000E /* NetworkCheckView.swift */; };
+		000000000000000000AA0200 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0101 /* Assets.xcassets */; };
+		000000000000000000AA0101 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0102 /* Theme.swift */; };
+		000000000000000000AA0102 /* CatalogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0103 /* CatalogModels.swift */; };
+		000000000000000000AA0103 /* Cinemana.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0104 /* Cinemana.swift */; };
+		000000000000000000AA0104 /* Mismari.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0105 /* Mismari.swift */; };
+		000000000000000000AA0105 /* VoduCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0106 /* VoduCatalog.swift */; };
+		000000000000000000AA0106 /* CatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0107 /* CatalogService.swift */; };
+		000000000000000000AA0107 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0108 /* HomeView.swift */; };
+		000000000000000000AA0108 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0109 /* SearchView.swift */; };
+		000000000000000000AA0113 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0113 /* Library.swift */; };
+		000000000000000000AA0114 /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0114 /* DownloadManager.swift */; };
+		000000000000000000AA0115 /* Remote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0115 /* Remote.swift */; };
+		000000000000000000AA0116 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0116 /* Extras.swift */; };
+		000000000000000000AA0117 /* PersonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0117 /* PersonView.swift */; };
+		000000000000000000AA0118 /* Guard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0118 /* Guard.swift */; };
+		000000000000000000AA0311 /* HiTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0311 /* HiTV.swift */; };
+		000000000000000000AA0119 /* XTVCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0119 /* XTVCore.swift */; };
+		000000000000000000AA011A /* CeeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB011A /* CeeAPI.swift */; };
+		000000000000000000AA0109 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0110 /* DetailView.swift */; };
+		000000000000000000AA0110 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0111 /* PlayerView.swift */; };
+		000000000000000000AA0111 /* WebPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0112 /* WebPlayerView.swift */; };
+		000000000000000000AA0201 /* vodu_home.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0201 /* vodu_home.json */; };
+		000000000000000000AA0202 /* vodu_movies.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0202 /* vodu_movies.json */; };
+		000000000000000000AA0203 /* vodu_series.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0203 /* vodu_series.json */; };
+		000000000000000000AA0204 /* vodu_slider.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0204 /* vodu_slider.json */; };
+		000000000000000000AA0216 /* Tajawal-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0216 /* Tajawal-Regular.ttf */; };
+		000000000000000000AA0217 /* Tajawal-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0217 /* Tajawal-Medium.ttf */; };
+		000000000000000000AA0218 /* Tajawal-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0218 /* Tajawal-Bold.ttf */; };
+		000000000000000000AA0219 /* Tajawal-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0219 /* Tajawal-ExtraBold.ttf */; };
+		000000000000000000AA0901 /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0901 /* IntroView.swift */; };
+		000000000000000000AA0902 /* xtv_intro.wav in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000BB0902 /* xtv_intro.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000BB0001 /* SportyTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SportyTVApp.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0003 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "API.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0004 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0005 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0006 /* GateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GateViews.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0007 /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChannelsView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0008 /* ChannelPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChannelPlayerView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0009 /* MatchesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MatchesView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB000A /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "InfoView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB000B /* TitlesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TitlesView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB000C /* CinemaBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CinemaBox.swift"; sourceTree = "<group>"; };
+		000000000000000000BB000E /* NetworkCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NetworkCheckView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0100 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		000000000000000000BB0101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		000000000000000000BB0102 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0103 /* CatalogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogModels.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0104 /* Cinemana.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Cinemana.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0105 /* Mismari.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mismari.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0106 /* VoduCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VoduCatalog.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0107 /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogService.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0108 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0109 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SearchView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0110 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DetailView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0111 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlayerView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0112 /* WebPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WebPlayerView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0113 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Library.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0114 /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DownloadManager.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0115 /* Remote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Remote.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0116 /* Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extras.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0117 /* PersonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PersonView.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0118 /* Guard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Guard.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0311 /* HiTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HiTV.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0119 /* XTVCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XTVCore.swift"; sourceTree = "<group>"; };
+		000000000000000000BB011A /* CeeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CeeAPI.swift"; sourceTree = "<group>"; };
+		000000000000000000BB0201 /* vodu_home.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vodu_home.json"; sourceTree = "<group>"; };
+		000000000000000000BB0202 /* vodu_movies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vodu_movies.json"; sourceTree = "<group>"; };
+		000000000000000000BB0203 /* vodu_series.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vodu_series.json"; sourceTree = "<group>"; };
+		000000000000000000BB0204 /* vodu_slider.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "vodu_slider.json"; sourceTree = "<group>"; };
+		000000000000000000BB0216 /* Tajawal-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Tajawal-Regular.ttf"; sourceTree = "<group>"; };
+		000000000000000000BB0217 /* Tajawal-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Tajawal-Medium.ttf"; sourceTree = "<group>"; };
+		000000000000000000BB0218 /* Tajawal-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Tajawal-Bold.ttf"; sourceTree = "<group>"; };
+		000000000000000000BB0219 /* Tajawal-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Tajawal-ExtraBold.ttf"; sourceTree = "<group>"; };
+		000000000000000000BB0200 /* SportyTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SportyTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000BB0901 /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		000000000000000000BB0902 /* xtv_intro.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = xtv_intro.wav; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000CC0002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000DD0001 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000DD0002 /* SportyTV */,
+				000000000000000000DD0003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000DD0002 /* SportyTV */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000BB0001 /* SportyTVApp.swift */,
+				000000000000000000BB0002 /* Models.swift */,
+				000000000000000000BB0003 /* API.swift */,
+				000000000000000000BB0004 /* Store.swift */,
+				000000000000000000BB0005 /* ContentView.swift */,
+				000000000000000000BB0006 /* GateViews.swift */,
+				000000000000000000BB0007 /* ChannelsView.swift */,
+				000000000000000000BB0008 /* ChannelPlayerView.swift */,
+				000000000000000000BB0009 /* MatchesView.swift */,
+				000000000000000000BB000A /* InfoView.swift */,
+				000000000000000000BB000B /* TitlesView.swift */,
+				000000000000000000BB000C /* CinemaBox.swift */,
+				000000000000000000BB000E /* NetworkCheckView.swift */,
+				000000000000000000BB0102 /* Theme.swift */,
+				000000000000000000BB0103 /* CatalogModels.swift */,
+				000000000000000000BB0104 /* Cinemana.swift */,
+				000000000000000000BB0105 /* Mismari.swift */,
+				000000000000000000BB0106 /* VoduCatalog.swift */,
+				000000000000000000BB0107 /* CatalogService.swift */,
+				000000000000000000BB0108 /* HomeView.swift */,
+				000000000000000000BB0109 /* SearchView.swift */,
+				000000000000000000BB0110 /* DetailView.swift */,
+				000000000000000000BB0111 /* PlayerView.swift */,
+				000000000000000000BB0112 /* WebPlayerView.swift */,
+				000000000000000000BB0113 /* Library.swift */,
+				000000000000000000BB0114 /* DownloadManager.swift */,
+				000000000000000000BB0115 /* Remote.swift */,
+				000000000000000000BB0116 /* Extras.swift */,
+				000000000000000000BB0117 /* PersonView.swift */,
+				000000000000000000BB0118 /* Guard.swift */,
+				000000000000000000BB0311 /* HiTV.swift */,
+				000000000000000000BB0119 /* XTVCore.swift */,
+				000000000000000000BB011A /* CeeAPI.swift */,
+				000000000000000000BB0901 /* IntroView.swift */,
+				000000000000000000BB0902 /* xtv_intro.wav */,
+				000000000000000000BB0201 /* vodu_home.json */,
+				000000000000000000BB0202 /* vodu_movies.json */,
+				000000000000000000BB0203 /* vodu_series.json */,
+				000000000000000000BB0204 /* vodu_slider.json */,
+				000000000000000000BB0100 /* Info.plist */,
+				000000000000000000BB0101 /* Assets.xcassets */,
+				000000000000000000BB0216 /* Tajawal-Regular.ttf */,
+				000000000000000000BB0217 /* Tajawal-Medium.ttf */,
+				000000000000000000BB0218 /* Tajawal-Bold.ttf */,
+				000000000000000000BB0219 /* Tajawal-ExtraBold.ttf */,
+			);
+			path = SportyTV;
+			sourceTree = "<group>";
+		};
+		000000000000000000DD0003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000BB0200 /* SportyTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000EE0001 /* SportyTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000FF0006 /* Build configuration list for PBXNativeTarget "SportyTV" */;
+			buildPhases = (
+				000000000000000000CC0001 /* Sources */,
+				000000000000000000CC0002 /* Frameworks */,
+				000000000000000000CC0003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SportyTV;
+			productName = SportyTV;
+			productReference = 000000000000000000BB0200 /* SportyTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000EE0002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					000000000000000000EE0001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000FF0005 /* Build configuration list for PBXProject "SportyTV" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ar,
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000DD0001;
+			productRefGroup = 000000000000000000DD0003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000EE0001 /* SportyTV */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000CC0003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000AA0200 /* Assets.xcassets in Resources */,
+				000000000000000000AA0902 /* xtv_intro.wav in Resources */,
+				000000000000000000AA0201 /* vodu_home.json in Resources */,
+				000000000000000000AA0202 /* vodu_movies.json in Resources */,
+				000000000000000000AA0203 /* vodu_series.json in Resources */,
+				000000000000000000AA0204 /* vodu_slider.json in Resources */,
+				000000000000000000AA0216 /* Tajawal-Regular.ttf in Resources */,
+				000000000000000000AA0217 /* Tajawal-Medium.ttf in Resources */,
+				000000000000000000AA0218 /* Tajawal-Bold.ttf in Resources */,
+				000000000000000000AA0219 /* Tajawal-ExtraBold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000CC0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000AA0001 /* SportyTVApp.swift in Sources */,
+				000000000000000000AA0002 /* Models.swift in Sources */,
+				000000000000000000AA0003 /* API.swift in Sources */,
+				000000000000000000AA0004 /* Store.swift in Sources */,
+				000000000000000000AA0005 /* ContentView.swift in Sources */,
+				000000000000000000AA0006 /* GateViews.swift in Sources */,
+				000000000000000000AA0007 /* ChannelsView.swift in Sources */,
+				000000000000000000AA0008 /* ChannelPlayerView.swift in Sources */,
+				000000000000000000AA0009 /* MatchesView.swift in Sources */,
+				000000000000000000AA000A /* InfoView.swift in Sources */,
+				000000000000000000AA000B /* TitlesView.swift in Sources */,
+				000000000000000000AA000C /* CinemaBox.swift in Sources */,
+				000000000000000000AA000E /* NetworkCheckView.swift in Sources */,
+				000000000000000000AA0101 /* Theme.swift in Sources */,
+				000000000000000000AA0102 /* CatalogModels.swift in Sources */,
+				000000000000000000AA0103 /* Cinemana.swift in Sources */,
+				000000000000000000AA0104 /* Mismari.swift in Sources */,
+				000000000000000000AA0105 /* VoduCatalog.swift in Sources */,
+				000000000000000000AA0106 /* CatalogService.swift in Sources */,
+				000000000000000000AA0107 /* HomeView.swift in Sources */,
+				000000000000000000AA0108 /* SearchView.swift in Sources */,
+				000000000000000000AA0109 /* DetailView.swift in Sources */,
+				000000000000000000AA0110 /* PlayerView.swift in Sources */,
+				000000000000000000AA0111 /* WebPlayerView.swift in Sources */,
+				000000000000000000AA0113 /* Library.swift in Sources */,
+				000000000000000000AA0114 /* DownloadManager.swift in Sources */,
+				000000000000000000AA0115 /* Remote.swift in Sources */,
+				000000000000000000AA0116 /* Extras.swift in Sources */,
+				000000000000000000AA0117 /* PersonView.swift in Sources */,
+				000000000000000000AA0118 /* Guard.swift in Sources */,
+				000000000000000000AA0311 /* HiTV.swift in Sources */,
+				000000000000000000AA0119 /* XTVCore.swift in Sources */,
+				000000000000000000AA011A /* CeeAPI.swift in Sources */,
+				000000000000000000AA0901 /* IntroView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000FF0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000FF0002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000FF0003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SportyTV/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xtvbox.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000000FF0004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SportyTV/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.4.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xtvbox.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000FF0005 /* Build configuration list for PBXProject "SportyTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000FF0001 /* Debug */,
+				000000000000000000FF0002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000FF0006 /* Build configuration list for PBXNativeTarget "SportyTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000FF0003 /* Debug */,
+				000000000000000000FF0004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000EE0002 /* Project object */;
+}
