@@ -206,9 +206,9 @@ struct WebView: UIViewRepresentable {
           var u = new URL(raw, document.baseURI);
           if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
           var path = u.pathname.toLowerCase();
-          var isStream = /\\.(m3u8|mp4|m4v|mov)$/.test(path);
+          var isStream = /\.(m3u8|mp4|m4v|mov)$/.test(path);
           var host = u.hostname.toLowerCase();
-          var isAd = /(^|\\.)(doubleclick\\.net|googlesyndication\\.com|popads\\.net|popcash\\.net|propellerads\\.com|exoclick\\.com)$/.test(host);
+          var isAd = /(^|\.)(doubleclick\.net|googlesyndication\.com|popads\.net|popcash\.net|propellerads\.com|exoclick\.com)$/.test(host);
           if (isStream && !isAd && !reported[u.href]) {
             reported[u.href] = true;
             try { window.webkit.messageHandlers.xtvStream.postMessage(u.href); } catch(e){}
