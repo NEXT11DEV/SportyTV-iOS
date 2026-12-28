@@ -283,11 +283,21 @@ struct WebView: UIViewRepresentable {
         var onStreamFound: ((String) -> Void)?
         var onAdBlocked: (() -> Void)?
 
+        // Match complete host names (or their subdomains) to avoid blocking
+        // unrelated sites whose names merely contain an advertising keyword.
         private static let blockedHosts = [
-            "popads", "popcash", "propellerads", "exoclick", "doubleclick",
-            "googlesyndication", "adsterra", "clickadu", "juicyads",
-            "hilltopads", "monetag", "ad-maven", "onclkds", "tsyndicate"
+            "popads.net", "popcash.net", "propellerads.com", "exoclick.com",
+            "doubleclick.net", "googlesyndication.com", "adsterra.com",
+            "clickadu.com", "juicyads.com", "hilltopads.net", "monetag.com",
+            "ad-maven.com", "onclkds.com", "tsyndicate.com"
         ]
+
+        private func isBlockedAdHost(_ host: String) -> Bool {
+            let normalized = host.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+            return Self.blockedHosts.contains { domain in
+                normalized == domain || normalized.hasSuffix("." + domain)
+            }
+        }
 
         init(onLoadingChange: ((Bool) -> Void)?, onStreamFound: ((String) -> Void)?, onAdBlocked: (() -> Void)?) {
             self.onLoadingChange = onLoadingChange
@@ -309,7 +319,19 @@ struct WebView: UIViewRepresentable {
             for navigationAction: WKNavigationAction,
             windowFeatures: WKWindowFeatures
         ) -> WKWebView? {
-            DispatchQueue.main.async { self.onAdBlocked?() }
+            // Some legitimate players open their video page in target=_blank.
+            // Keep ordinary web links inside this player, and reject only known ad hosts.
+            guard let url = navigationAction.request.url,
+                  let scheme = url.scheme?.lowercased(),
+                  scheme == "http" || scheme == "https" else {
+                return nil
+            }
+            let host = url.host ?? ""
+            guard !isBlockedAdHost(host) else {
+                DispatchQueue.main.async { self.onAdBlocked?() }
+                return nil
+            }
+            webView.load(URLRequest(url: url))
             return nil
         }
 
@@ -324,12 +346,12 @@ struct WebView: UIViewRepresentable {
             }
             let scheme = (url.scheme ?? "").lowercased()
             if scheme != "http" && scheme != "https" && scheme != "about" && scheme != "blob" {
-                DispatchQueue.main.async { self.onAdBlocked?() }
+                // Unsupported app/deep links are not ad-block events.
                 decisionHandler(.cancel)
                 return
             }
-            let host = (url.host ?? "").lowercased()
-            if Self.blockedHosts.contains(where: { host.contains($0) }) {
+            let host = url.host ?? ""
+            if isBlockedAdHost(host) {
                 DispatchQueue.main.async { self.onAdBlocked?() }
                 decisionHandler(.cancel)
                 return
